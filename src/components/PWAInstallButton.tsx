@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Capacitor } from "@capacitor/core";
 import { Download, Monitor, X } from "lucide-react";
 import { usePWAInstall } from "../hooks/usePWAInstall";
 
@@ -17,6 +18,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
   const isStandaloneFile =
     typeof window !== "undefined" &&
     (window.location.protocol === "file:" ||
+      Capacitor.isNativePlatform() ||
       Boolean(document.getElementById("lifesaver-standalone-marker")));
 
   if (isStandaloneFile) {

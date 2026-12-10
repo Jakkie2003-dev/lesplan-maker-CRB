@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Buitenring reddingsboei (wit) gecentreerd in 108dp adaptive safe-zone -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,28 A26,26 0 1,1 53.99,28 Z"
+        android:strokeWidth="9.5"
+        android:strokeColor="#FFFFFF" />
+    <!-- Vier klassieke donkerblauwe sectoren op de reddingsboei -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M72.38,35.62 A26,26 0 0,1 72.38,72.38"
+        android:strokeWidth="9.5"
+        android:strokeColor="#134074" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M35.62,72.38 A26,26 0 0,1 35.62,35.62"
+        android:strokeWidth="9.5"
+        android:strokeColor="#134074" />
+    <!-- Binnencirkel accent -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,41 A13,13 0 1,1 53.99,41 Z"
+        android:strokeWidth="1.6"
+        android:strokeColor="#FFFFFF" />
+</vector>
