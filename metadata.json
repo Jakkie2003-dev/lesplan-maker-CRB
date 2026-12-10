@@ -1,0 +1,6 @@
+{
+  "name": "Lifesaver 1, 2 & 3 Jaarplanner",
+  "description": "Professionele jaarplanner en leskaart-applicatie voor instructeurs van de opleidingen Lifesaver 1, 2 en 3.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

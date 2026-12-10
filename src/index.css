@@ -1,0 +1,512 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #f5f5f5;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f8fafc;
+    --bg-muted: #eef3f8;
+
+    --navy-900: #1e293b;
+    --navy-800: #134074;
+    --accent-700: #d95316;
+    --accent-600: #f26522;
+    --blue-700: #1d4ed8;
+    --blue-600: #2563eb;
+    --blue-50: #eff6ff;
+
+    --ink-900: #0f172a;
+    --ink-700: #334155;
+    --ink-600: #475569;
+    --ink-500: #64748b;
+    --ink-400: #94a3b8;
+
+    --border-hairline: #e2e8f0;
+    --border-strong: #cbd5e1;
+
+    --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink-900);
+    background-color: var(--bg-canvas);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-600);
+    outline-offset: 2px;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Seizoensmatrix (Excel-stijl tabel met schuine datumkoppen)
+   ========================================================================== */
+.matrix-scroll {
+  overflow-x: auto;
+  padding-right: 54px;
+  padding-bottom: 4px;
+  background-color: #ffffff;
+}
+
+table.matrix-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: max-content;
+  min-width: 100%;
+  font-size: 12.5px;
+  color: #0f172a;
+}
+
+table.matrix-table th,
+table.matrix-table td {
+  border-right: 1px solid #64748b;
+  border-bottom: 1px solid #64748b;
+  vertical-align: middle;
+}
+
+.matrix-col-num {
+  width: 36px;
+  min-width: 36px;
+  max-width: 36px;
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  text-align: center;
+  background-color: #ffffff;
+  padding: 4px;
+}
+
+.matrix-col-desc {
+  width: 310px;
+  min-width: 280px;
+  max-width: 340px;
+  position: sticky;
+  left: 36px;
+  z-index: 3;
+  background-color: #ffffff;
+  border-right: 2px solid #334155 !important;
+  padding: 4px 10px;
+}
+
+thead th.matrix-col-num,
+thead th.matrix-col-desc {
+  z-index: 5;
+  background-color: #ffffff;
+  border-top: none;
+  border-bottom: 2px solid #334155 !important;
+  vertical-align: bottom;
+  padding-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+}
+
+thead th.matrix-col-num {
+  border-left: none;
+}
+
+th.matrix-date-th {
+  width: 38px;
+  min-width: 38px;
+  max-width: 38px;
+  height: 86px;
+  padding: 0;
+  vertical-align: bottom;
+  position: relative;
+  background-color: transparent;
+  border-right: none !important;
+  border-bottom: 2px solid #334155 !important;
+}
+
+.matrix-date-slant {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 38px;
+  height: 76px;
+  background-color: #e89c54;
+  border: 1px solid #7c4a1d;
+  border-bottom: none;
+  transform: skewX(-34deg);
+  transform-origin: bottom left;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 120ms ease;
+}
+
+button.matrix-date-slant {
+  cursor: pointer;
+}
+
+button.matrix-date-slant:hover {
+  background-color: #d9822b;
+}
+
+th.matrix-date-th.is-current-col .matrix-date-slant {
+  background-color: #f59e0b;
+  box-shadow: inset 0 -4px 0 #1d4ed8;
+}
+
+.matrix-date-text {
+  display: inline-block;
+  transform: skewX(34deg) rotate(-56deg);
+  transform-origin: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+  pointer-events: none;
+  line-height: 1.05;
+}
+
+th.matrix-date-th.is-vacation-col .matrix-date-slant {
+  background-color: #bbf7d0;
+  border-color: #4ade80;
+}
+
+th.matrix-date-th.is-vacation-col .matrix-date-text {
+  color: #14532d;
+}
+
+th.matrix-date-th.is-exam-col .matrix-date-slant {
+  background-color: #dc2626;
+  border-color: #991b1b;
+}
+
+th.matrix-date-th.is-exam-col .matrix-date-text {
+  color: #ffffff;
+}
+
+tr.matrix-part-row td.matrix-col-num,
+tr.matrix-part-row td.matrix-col-desc {
+  background-color: #f8fafc;
+  font-weight: 700;
+  color: #0f172a;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+tr.matrix-sub-row td.matrix-col-num {
+  color: #334155;
+  font-size: 12px;
+}
+
+tr.matrix-sub-row td.matrix-col-desc {
+  color: #1e293b;
+  font-size: 12px;
+  padding-left: 12px;
+}
+
+td.matrix-cell {
+  width: 38px;
+  min-width: 38px;
+  max-width: 38px;
+  text-align: center;
+  padding: 2px;
+  background-color: #ffffff;
+  user-select: none;
+}
+
+td.matrix-cell.is-clothed-col {
+  background-color: #fef9c3;
+}
+
+tr.matrix-part-row.is-below-target-row td.matrix-col-num,
+tr.matrix-part-row.is-below-target-row td.matrix-col-desc {
+  background-color: #fff1e6;
+}
+
+tr.matrix-part-row.is-below-target-row td.matrix-cell:not(.is-active-gepland):not(.is-active-uitgevoerd):not(.is-exam-col):not(.is-vacation-col) {
+  background-color: #fff7ed;
+}
+
+tr.matrix-part-row.is-on-target-row td.matrix-col-num,
+tr.matrix-part-row.is-on-target-row td.matrix-col-desc {
+  background-color: #f0fdf4;
+}
+
+td.matrix-cell.is-vacation-col {
+  background-color: #ecfdf3;
+}
+
+td.matrix-cell.is-exam-col,
+tr.matrix-part-row td.matrix-cell.is-exam-col,
+tr.matrix-sub-row td.matrix-cell.is-exam-col {
+  background-color: #ef4444 !important;
+  color: #ffffff !important;
+}
+
+td.matrix-cell.is-clickable {
+  cursor: pointer;
+  transition: background-color 100ms ease;
+}
+
+td.matrix-cell.is-clickable:hover {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}
+
+tr.matrix-part-row td.matrix-cell.is-active-gepland {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  font-weight: 800;
+}
+
+tr.matrix-part-row td.matrix-cell.is-active-uitgevoerd {
+  background-color: #dcfce7;
+  color: #15803d;
+  font-weight: 800;
+}
+
+tr.matrix-sub-row td.matrix-cell.is-sub-active-gepland {
+  background-color: #eff6ff;
+  color: #3b82f6;
+}
+
+tr.matrix-sub-row td.matrix-cell.is-sub-active-uitgevoerd {
+  background-color: #f0fdf4;
+  color: #16a34a;
+}
+
+/* ==========================================================================
+   Print Stylesheet
+   ========================================================================== */
+#print-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A3 landscape;
+    margin: 6mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 10pt;
+  }
+
+  #app-shell,
+  .no-print {
+    display: none !important;
+  }
+
+  #print-sheet {
+    display: block !important;
+  }
+
+  .print-lesson-page {
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .print-lesson-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .print-header {
+    border-bottom: 2px solid #0b2545;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .print-header h1 {
+    margin: 0;
+    font-size: 16pt;
+    color: #0b2545;
+  }
+
+  .print-meta {
+    font-size: 9pt;
+    color: #475569;
+    text-align: right;
+  }
+
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+  }
+
+  .print-table th,
+  .print-table td {
+    border: 1px solid #cbd5e1;
+    padding: 5px 7px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .print-table th {
+    background-color: #f1f5f9;
+  }
+
+  .compact-header {
+    border-bottom: 2px solid #0b2545;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .compact-header h1 {
+    margin: 0;
+    font-size: 15pt;
+    line-height: 1.15;
+    color: #0b2545;
+  }
+
+  .compact-sub {
+    margin-top: 2px;
+    font-size: 9pt;
+    color: #475569;
+  }
+
+  .compact-header-right {
+    text-align: right;
+    font-size: 9pt;
+    color: #334155;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  .compact-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .compact-meta {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 5px 7px;
+    background: #f8fafc;
+  }
+
+  .compact-meta .k {
+    display: block;
+    font-size: 7.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748b;
+  }
+
+  .compact-meta .v {
+    display: block;
+    margin-top: 1px;
+    font-size: 9.5pt;
+    font-weight: 600;
+    color: #0f172a;
+  }
+
+  .compact-theme {
+    margin-bottom: 10px;
+    padding: 6px 10px;
+    border: 1px solid #bfdbfe;
+    border-radius: 4px;
+    background: #eff6ff;
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #0b2545;
+  }
+
+  .compact-section {
+    margin-bottom: 9px;
+    page-break-inside: avoid;
+  }
+
+  .compact-section h2 {
+    margin: 0 0 4px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid #cbd5e1;
+    font-size: 9.5pt;
+    text-transform: uppercase;
+    color: #0b2545;
+  }
+
+  .compact-list {
+    margin: 0 0 0 16px;
+    padding: 0;
+    font-size: 9pt;
+    line-height: 1.35;
+  }
+
+  .compact-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+  }
+
+  .compact-table th,
+  .compact-table td {
+    padding: 3px 6px;
+    border: 1px solid #cbd5e1;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .compact-table th {
+    background: #f1f5f9;
+    font-size: 8pt;
+    text-transform: uppercase;
+    color: #334155;
+  }
+
+  .compact-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .compact-text {
+    margin: 0;
+    font-size: 9pt;
+    line-height: 1.35;
+    white-space: pre-wrap;
+  }
+
+  .compact-footer {
+    margin-top: 10px;
+    padding-top: 6px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.5pt;
+    color: #94a3b8;
+  }
+}
